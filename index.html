@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="TiltBall PWA: Juego de laberinto con pelota controlado por inclinación del celular (acelerómetro), pantalla táctil, teclado y mouse.">
+  <meta name="theme-color" content="#0b1120" id="metaThemeColor">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TiltBall">
+  <title>TiltBall — Laberinto de Inclinación PWA</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <!-- Aplicar tema guardado antes del primer pintado para evitar parpadeo -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('tiltball_pwa_state_v1');
+        var theme = 'dark';
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) {
+            theme = parsed.theme;
+          }
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          theme = 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f1f5f9');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="brand-orb"></span>
+        </div>
+        <div class="brand-text">
+          <h1>TiltBall</h1>
+          <span class="brand-sub" id="levelNameDisplay">Nivel 1 · Primeros Pasos</span>
+        </div>
+      </div>
+
+      <div class="hud-stats" aria-live="polite">
+        <button class="stat-pill stat-pill-btn" id="btnLevels" title="Seleccionar nivel">
+          <span class="stat-label">Nivel</span>
+          <strong id="hudLevel">1/6</strong>
+        </button>
+        <div class="stat-pill" title="Estrellas recolectadas">
+          <span class="stat-label">Estrellas</span>
+          <strong id="hudStars">0/3</strong>
+        </div>
+        <div class="stat-pill" title="Tiempo transcurrido">
+          <span class="stat-label">Tiempo</span>
+          <strong id="hudTime">00:00.0</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnInstall" hidden title="Instalar aplicación PWA" aria-label="Instalar aplicación">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSensorQuick" title="Activar o calibrar acelerómetro" aria-label="Sensor de inclinación">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M2 9c0-2 1-4 2-5"/><path d="M22 15c0 2-1 4-2 5"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPause" title="Pausar / Reanudar (Espacio)" aria-label="Pausar o reanudar">
+          <svg id="iconPause" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg id="iconPlay" hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <button class="icon-btn" id="btnRestart" title="Reiniciar nivel (R)" aria-label="Reiniciar nivel">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema claro u oscuro">
+          <svg id="iconSun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="iconMoon" hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" id="btnSettings" title="Controles y ajustes" aria-label="Controles y ajustes">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área principal del juego -->
+    <main class="game-main">
+      <!-- Barra informativa superior del tablero -->
+      <div class="board-status-bar">
+        <div class="status-chip" id="activeInputChip">
+          <span class="dot" id="inputDot"></span>
+          <span id="activeInputLabel">Listo: Flechas / WASD / Táctil / Inclinación</span>
+        </div>
+        <div class="status-right">
+          <div class="tilt-meter" title="Indicador de inclinación actual">
+            <div class="tilt-ring">
+              <div class="tilt-crosshair"></div>
+              <div class="tilt-bubble" id="tiltBubble"></div>
+            </div>
+            <span class="tilt-readout" id="tiltReadout">0°, 0°</span>
+          </div>
+          <span class="save-badge" id="saveBadge" title="Estado guardado automáticamente">Guardado</span>
+        </div>
+      </div>
+
+      <!-- Contenedor responsivo del Canvas -->
+      <section class="stage-wrapper" id="stageWrapper">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="gameCanvas" aria-label="Tablero del juego TiltBall"></canvas>
+
+          <!-- Overlay: Bienvenida / Reanudar partida guardada -->
+          <div class="overlay" id="overlayStart">
+            <div class="overlay-card">
+              <div class="overlay-badge" id="startBadge">PWA Lista Offline</div>
+              <h2 id="startTitle">¡Llevá la pelota a la meta!</h2>
+              <p id="startSubtitle">Incliná tu celular, arrastrá en la pantalla táctil o usá las flechas / WASD en tu notebook.</p>
+              <div class="quick-tips">
+                <div class="tip-item"><strong>Celular:</strong> Acelerómetro + calibración</div>
+                <div class="tip-item"><strong>Táctil:</strong> Joystick virtual o arrastre</div>
+                <div class="tip-item"><strong>Notebook:</strong> Flechas / WASD / Mouse</div>
+              </div>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="btnStartResume">Jugar</button>
+                <button class="btn btn-secondary" id="btnEnableMotion">Activar Inclinación</button>
+                <button class="btn btn-ghost" id="btnOpenLevelsFromStart">Elegir nivel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlay: Pausa -->
+          <div class="overlay" id="overlayPause" hidden>
+            <div class="overlay-card">
+              <div class="overlay-badge">Juego en pausa</div>
+              <h2 id="pauseTitle">Partida guardada</h2>
+              <p id="pauseSubtitle">Tu posición exacta, estrellas, nivel y tema están guardados.</p>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="btnResume">Continuar</button>
+                <button class="btn btn-secondary" id="btnPauseRestart">Reiniciar nivel</button>
+                <button class="btn btn-ghost" id="btnPauseCalibrate">Calibrar ángulo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Overlay: Nivel Completado -->
+          <div class="overlay" id="overlayWin" hidden>
+            <div class="overlay-card">
+              <div class="overlay-badge success" id="winBadge">¡Meta alcanzada!</div>
+              <h2 id="winTitle">Nivel 1 completado</h2>
+              <div class="win-stars" id="winStars" aria-label="Estrellas obtenidas">★★★</div>
+              <div class="win-metrics">
+                <div class="metric-box">
+                  <span>Tiempo</span>
+                  <strong id="winTime">00:12.4</strong>
+                </div>
+                <div class="metric-box">
+                  <span>Mejor tiempo</span>
+                  <strong id="winBestTime">00:12.4</strong>
+                </div>
+                <div class="metric-box">
+                  <span>Intentos</span>
+                  <strong id="winAttempts">1</strong>
+                </div>
+              </div>
+              <div class="overlay-actions">
+                <button class="btn btn-primary" id="btnNextLevel">Siguiente nivel</button>
+                <button class="btn btn-secondary" id="btnReplayWin">Repetir nivel</button>
+                <button class="btn btn-ghost" id="btnWinLevels">Ver niveles</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controles adaptativos inferiores (Táctiles + Guía rápida para PC) -->
+      <section class="controls-dock" id="controlsDock">
+        <!-- Control táctil: Joystick virtual -->
+        <div class="touch-pad-area" id="touchJoystickWrap">
+          <div class="joystick-base" id="joystickBase" aria-label="Joystick táctil de inclinación">
+            <div class="joystick-ring"></div>
+            <div class="joystick-knob" id="joystickKnob"></div>
+          </div>
+          <span class="control-caption">Joystick táctil (arrastrá para inclinar)</span>
+        </div>
+
+        <!-- Control táctil alternativo: Cruceta direccional (D-Pad) -->
+        <div class="touch-dpad-area" id="touchDpadWrap" hidden>
+          <div class="dpad-grid">
+            <button class="dpad-btn dpad-up" data-dir="up" aria-label="Inclinar arriba">▲</button>
+            <button class="dpad-btn dpad-left" data-dir="left" aria-label="Inclinar izquierda">◀</button>
+            <button class="dpad-btn dpad-center" id="dpadCalibrate" title="Calibrar sensor" aria-label="Calibrar">◎</button>
+            <button class="dpad-btn dpad-right" data-dir="right" aria-label="Inclinar derecha">▶</button>
+            <button class="dpad-btn dpad-down" data-dir="down" aria-label="Inclinar abajo">▼</button>
+          </div>
+          <span class="control-caption">Cruceta táctil</span>
+        </div>
+
+        <!-- Panel de acciones rápidas / atajos de PC -->
+        <div class="quick-bar">
+          <div class="pc-hints">
+            <span class="kbd">↑</span><span class="kbd">↓</span><span class="kbd">←</span><span class="kbd">→</span>
+            <span class="hint-sep">o</span>
+            <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span>
+            <span class="hint-text">Mover · <span class="kbd">Shift</span> Precisión · <span class="kbd">Espacio</span> Pausa · Arrastrá con mouse/dedo</span>
+          </div>
+          <div class="quick-toggles">
+            <button class="chip-btn" id="btnToggleTouchStyle" title="Alternar entre Joystick y Cruceta">Cambiar control táctil</button>
+            <button class="chip-btn" id="btnCalibrateDock" title="Establecer posición actual del celular como centro">Calibrar inclinación</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: Selector de niveles -->
+    <div class="modal-backdrop" id="modalLevels" hidden role="dialog" aria-modal="true" aria-labelledby="modalLevelsTitle">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalLevelsTitle">Seleccionar Nivel</h2>
+            <p class="modal-sub" id="levelsProgressSummary">0 de 6 completados · 0/18 estrellas</p>
+          </div>
+          <button class="icon-btn" data-close-modal="modalLevels" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="levels-grid" id="levelsGrid"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Ajustes y guía de controles -->
+    <div class="modal-backdrop" id="modalSettings" hidden role="dialog" aria-modal="true" aria-labelledby="modalSettingsTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalSettingsTitle">Controles y Preferencias</h2>
+            <p class="modal-sub">Todo se guarda automáticamente tal cual lo dejás.</p>
+          </div>
+          <button class="icon-btn" data-close-modal="modalSettings" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="settings-body">
+          <div class="setting-group">
+            <h3>Apariencia</h3>
+            <div class="segmented" id="themeSegmented">
+              <button class="seg-btn" data-theme-choice="light">☀ Modo Claro</button>
+              <button class="seg-btn" data-theme-choice="dark">☾ Modo Oscuro</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h3>Sensibilidad de inclinación</h3>
+            <div class="range-row">
+              <input type="range" id="rangeSensitivity" min="0.5" max="2.0" step="0.1" value="1.0">
+              <strong id="sensitivityValue">1.0x</strong>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h3>Acelerómetro / Giroscopio (Celular)</h3>
+            <div class="sensor-box">
+              <p id="sensorStatusText">Esperando sensor de inclinación del dispositivo...</p>
+              <div class="sensor-actions">
+                <button class="btn btn-primary btn-sm" id="btnRequestSensor">Activar sensor</button>
+                <button class="btn btn-secondary btn-sm" id="btnCalibrateModal">Calibrar centro (0°)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h3>Controles en pantalla y Notebook</h3>
+            <label class="toggle-row">
+              <span>Mostrar control táctil en pantalla</span>
+              <select id="selectShowTouch" class="select-input">
+                <option value="auto">Automático (táctil / móvil)</option>
+                <option value="always">Siempre visible</option>
+                <option value="never">Oculto (solo arrastre/teclado/sensor)</option>
+              </select>
+            </label>
+            <label class="toggle-row">
+              <span>Estilo de control táctil</span>
+              <select id="selectTouchStyle" class="select-input">
+                <option value="joystick">Joystick analógico</option>
+                <option value="dpad">Cruceta direccional (D-Pad)</option>
+              </select>
+            </label>
+            <label class="toggle-row">
+              <span>Modo Imán con Mouse (Notebook)</span>
+              <input type="checkbox" id="chkMouseFollow" class="switch-input">
+            </label>
+            <label class="toggle-row">
+              <span>Efectos de sonido (offline)</span>
+              <input type="checkbox" id="chkSound" class="switch-input" checked>
+            </label>
+            <label class="toggle-row">
+              <span>Vibración háptica (celular)</span>
+              <input type="checkbox" id="chkHaptics" class="switch-input" checked>
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <h3>Ideas de control incluidas</h3>
+            <ul class="ideas-list">
+              <li><strong>Inclinación real:</strong> Acelerómetro + compensación portrait/landscape + calibración para jugar sentado o acostado.</li>
+              <li><strong>Pantalla táctil:</strong> Joystick analógico, cruceta o arrastrar el dedo directo sobre el tablero.</li>
+              <li><strong>Notebook / PC:</strong> Flechas o WASD con inercia realista, <kbd>Shift</kbd> para precisión milimétrica, arrastrar con mouse/trackpad o activar el <em>Modo Imán con Mouse</em>.</li>
+            </ul>
+          </div>
+
+          <div class="setting-group danger-zone">
+            <button class="btn btn-danger btn-sm" id="btnResetProgress">Borrar progreso y reiniciar app</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notificaciones toast -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  </div>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/levels.js"></script>
+  <script src="./js/controls.js"></script>
+  <script src="./js/game.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
