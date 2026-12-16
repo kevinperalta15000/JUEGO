@@ -1,1110 +1,1113 @@
-/* =========================================================
-   TiltBall PWA — Estilos Responsivos + Modo Claro / Oscuro
-   ========================================================= */
-
-:root {
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.14);
-  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.35);
-  --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+/* === BLOQUE 1: VARIABLES GLOBALES Y TEMAS (CLARO / OSCURO) === */
+:root {                                                  /* Valores compartidos en toda la app */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Inter, sans-serif; /* Fuente moderna del sistema */
+  --radius-sm: 10px;                                     /* Borde redondeado chico */
+  --radius-md: 16px;                                     /* Borde redondeado mediano */
+  --radius-lg: 22px;                                     /* Borde redondeado grande */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.14);            /* Sombra suave para tarjetas chicas */
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.35);          /* Sombra profunda para tablero y modales */
+  --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);     /* Animación fluida de botones y cambios */
 }
 
-/* Tema Oscuro */
-[data-theme="dark"] {
-  --bg-app: #0b1120;
-  --bg-gradient: radial-gradient(circle at 20% 0%, #172554 0%, #0b1120 55%, #020617 100%);
-  --bg-surface: rgba(15, 23, 42, 0.88);
-  --bg-surface-solid: #111c33;
-  --bg-elevated: #1e293b;
-  --bg-hover: #273549;
-  --border: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(56, 189, 248, 0.42);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-strong: #0284c7;
-  --accent-glow: rgba(56, 189, 248, 0.32);
-  --success: #4ade80;
-  --warning: #fbbf24;
-  --danger: #f87171;
-  --canvas-bg: #0f172a;
-  --overlay-bg: rgba(2, 6, 23, 0.72);
+[data-theme="dark"] {                                    /* Colores para el Modo Oscuro */
+  --bg-app: #0b1120;                                     /* Color sólido base del fondo */
+  --bg-gradient: radial-gradient(circle at 20% 0%, #172554 0%, #0b1120 55%, #020617 100%); /* Fondo degradado azul noche */
+  --bg-surface: rgba(15, 23, 42, 0.88);                  /* Fondo translúcido de barras */
+  --bg-surface-solid: #111c33;                           /* Fondo sólido de tarjetas y modales */
+  --bg-elevated: #1e293b;                                /* Fondo de botones y cajitas internas */
+  --bg-hover: #273549;                                   /* Color al pasar el mouse por encima */
+  --border: rgba(148, 163, 184, 0.18);                   /* Borde gris suave */
+  --border-strong: rgba(56, 189, 248, 0.42);             /* Borde celeste destacado */
+  --text-main: #f8fafc;                                  /* Texto principal blanco */
+  --text-muted: #94a3b8;                                 /* Texto secundario gris claro */
+  --accent: #38bdf8;                                     /* Color principal celeste */
+  --accent-strong: #0284c7;                              /* Celeste más intenso para degradados */
+  --accent-glow: rgba(56, 189, 248, 0.32);               /* Brillo alrededor de elementos activos */
+  --success: #4ade80;                                    /* Verde de meta y guardado */
+  --warning: #fbbf24;                                    /* Dorado de estrellas */
+  --danger: #f87171;                                     /* Rojo de peligro y borrado */
+  --canvas-bg: #0f172a;                                  /* Fondo del marco del tablero */
+  --overlay-bg: rgba(2, 6, 23, 0.72);                    /* Fondo oscuro detrás de modales */
 }
 
-/* Tema Claro */
-[data-theme="light"] {
-  --bg-app: #f1f5f9;
-  --bg-gradient: radial-gradient(circle at 20% 0%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%);
-  --bg-surface: rgba(255, 255, 255, 0.9);
-  --bg-surface-solid: #ffffff;
-  --bg-elevated: #f8fafc;
-  --bg-hover: #e2e8f0;
-  --border: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(2, 132, 199, 0.45);
-  --text-main: #0f172a;
-  --text-muted: #475569;
-  --accent: #0284c7;
-  --accent-strong: #0369a1;
-  --accent-glow: rgba(2, 132, 199, 0.24);
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-  --canvas-bg: #e2e8f0;
-  --overlay-bg: rgba(15, 23, 42, 0.46);
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+[data-theme="light"] {                                   /* Colores para el Modo Claro */
+  --bg-app: #f1f5f9;                                     /* Fondo base gris muy claro */
+  --bg-gradient: radial-gradient(circle at 20% 0%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%); /* Degradado celeste claro */
+  --bg-surface: rgba(255, 255, 255, 0.9);                /* Barras blancas translúcidas */
+  --bg-surface-solid: #ffffff;                           /* Tarjetas blancas sólidas */
+  --bg-elevated: #f8fafc;                                /* Botones y pastillas claros */
+  --bg-hover: #e2e8f0;                                   /* Color al pasar el mouse */
+  --border: rgba(15, 23, 42, 0.12);                      /* Borde gris sutil */
+  --border-strong: rgba(2, 132, 199, 0.45);              /* Borde azul destacado */
+  --text-main: #0f172a;                                  /* Texto principal oscuro */
+  --text-muted: #475569;                                 /* Texto secundario gris oscuro */
+  --accent: #0284c7;                                     /* Color principal azul */
+  --accent-strong: #0369a1;                              /* Azul intenso */
+  --accent-glow: rgba(2, 132, 199, 0.24);                /* Brillo azul suave */
+  --success: #16a34a;                                    /* Verde legible sobre fondo claro */
+  --warning: #d97706;                                    /* Dorado oscuro legible */
+  --danger: #dc2626;                                     /* Rojo de alerta */
+  --canvas-bg: #e2e8f0;                                  /* Fondo del marco del tablero */
+  --overlay-bg: rgba(15, 23, 42, 0.46);                  /* Fondo semitransparente de modales */
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.08);        /* Sombra ligera en claro */
+  --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);       /* Sombra suave en claro */
 }
 
+/* === BLOQUE 2: RESET Y CONTENEDOR PRINCIPAL === */
 *,
 *::before,
-*::after {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+*::after {                                               /* Aplica a todos los elementos */
+  box-sizing: border-box;                                /* Incluye padding y borde en el tamaño total */
+  -webkit-tap-highlight-color: transparent;              /* Quita destello gris al tocar en celular */
 }
 
 html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  min-height: 100dvh;
-  font-family: var(--font-sans);
-  color: var(--text-main);
-  background: var(--bg-app);
-  background-image: var(--bg-gradient);
-  background-attachment: fixed;
-  overflow-x: hidden;
-  overscroll-behavior: none;
-  user-select: none;
+body {                                                   /* Base de toda la pantalla */
+  margin: 0;                                             /* Quita margen exterior */
+  padding: 0;                                            /* Quita relleno exterior */
+  width: 100%;                                           /* Ocupa todo el ancho */
+  min-height: 100%;                                      /* Altura mínima completa */
+  min-height: 100dvh;                                    /* Altura real en navegadores móviles */
+  font-family: var(--font-sans);                         /* Aplica tipografía definida */
+  color: var(--text-main);                               /* Aplica color de texto del tema */
+  background: var(--bg-app);                             /* Color de fondo base */
+  background-image: var(--bg-gradient);                  /* Aplica degradado de fondo */
+  background-attachment: fixed;                          /* Fija el fondo al desplazarse */
+  overflow-x: hidden;                                    /* Evita scroll horizontal accidental */
+  overscroll-behavior: none;                             /* Evita rebote de pantalla en móviles */
+  user-select: none;                                     /* Evita seleccionar texto al tocar rápido */
 }
 
-[hidden] {
-  display: none !important;
+[hidden] {                                               /* Regla estricta para ocultar elementos */
+  display: none !important;                              /* Oculta por completo (ej. joystick con inclinación) */
 }
 
-/* Shell principal */
-.app-shell {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  gap: 10px;
+.app-shell {                                             /* Contenedor principal de la aplicación */
+  display: flex;                                         /* Organiza en flexbox */
+  flex-direction: column;                                /* Apila cabecera, juego y controles */
+  min-height: 100dvh;                                    /* Ocupa toda la altura visible */
+  max-width: 1180px;                                     /* Ancho máximo cómodo en monitores grandes */
+  margin: 0 auto;                                        /* Centra horizontalmente */
+  padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); /* Respeta muesca/notch del celular */
+  gap: 8px;                                              /* Espacio vertical entre bloques */
 }
 
-/* Barra superior */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--bg-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+/* === BLOQUE 3: BARRA SUPERIOR, CONTADORES Y BOTONES === */
+.topbar {                                                /* Cabecera superior */
+  display: flex;                                         /* Alinea logo, contadores y botones en fila */
+  align-items: center;                                   /* Centra verticalmente */
+  justify-content: space-between;                        /* Separa a los extremos */
+  flex-wrap: wrap;                                       /* Permite bajar de línea en pantallas chicas */
+  gap: 10px;                                             /* Separación entre grupos */
+  padding: 9px 14px;                                     /* Relleno interno */
+  background: var(--bg-surface);                         /* Fondo translúcido */
+  backdrop-filter: blur(14px);                           /* Efecto vidrio esmerilado */
+  -webkit-backdrop-filter: blur(14px);                   /* Efecto vidrio para Safari/iOS */
+  border: 1px solid var(--border);                       /* Borde sutil */
+  border-radius: var(--radius-md);                       /* Esquinas redondeadas */
+  box-shadow: var(--shadow-sm);                          /* Sombra suave */
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+.brand {                                                 /* Contenedor del logo y título */
+  display: flex;                                         /* Alinea ícono y texto */
+  align-items: center;                                   /* Centra verticalmente */
+  gap: 10px;                                             /* Espacio entre ícono y texto */
+  min-width: 0;                                          /* Permite acortar texto si falta lugar */
 }
 
-.brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #0284c7, #1e293b);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px var(--accent-glow);
+.brand-icon {                                            /* Cuadro del logo */
+  width: 38px;                                           /* Ancho fijo */
+  height: 38px;                                          /* Alto fijo */
+  border-radius: 12px;                                   /* Esquinas redondeadas */
+  background: linear-gradient(135deg, #0284c7, #1e293b); /* Degradado azul */
+  display: grid;                                         /* Usa grilla para centrar */
+  place-items: center;                                   /* Centra la bolita adentro */
+  flex-shrink: 0;                                        /* Nunca se achica */
+  box-shadow: 0 4px 12px var(--accent-glow);             /* Brillo suave */
 }
 
-.brand-orb {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8 45%, #0369a1 100%);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+.brand-orb {                                             /* Pelota decorativa del logo */
+  width: 20px;                                           /* Ancho de bolita */
+  height: 20px;                                          /* Alto de bolita */
+  border-radius: 50%;                                    /* Círculo perfecto */
+  background: radial-gradient(circle at 35% 30%, #ffffff, #38bdf8 45%, #0369a1 100%); /* Efecto 3D */
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);          /* Brillo celeste */
 }
 
-.brand-text h1 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+.brand-text h1 {                                         /* Título "TiltBall" */
+  margin: 0;                                             /* Sin margen */
+  font-size: 1.05rem;                                    /* Tamaño legible */
+  font-weight: 800;                                      /* Negrita fuerte */
+  letter-spacing: -0.02em;                               /* Letras compactas */
+  line-height: 1.1;                                      /* Altura de línea ajustada */
 }
 
-.brand-sub {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 210px;
+.brand-sub {                                             /* Nombre del nivel debajo del título */
+  display: block;                                        /* Ocupa su propia línea */
+  font-size: 0.78rem;                                    /* Tamaño pequeño */
+  color: var(--text-muted);                              /* Color secundario */
+  white-space: nowrap;                                   /* No salta de renglón */
+  overflow: hidden;                                      /* Oculta exceso */
+  text-overflow: ellipsis;                               /* Muestra "..." si es muy largo */
+  max-width: 210px;                                      /* Ancho máximo */
 }
 
-/* HUD */
-.hud-stats {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.hud-stats {                                             /* Grupo de contadores Nivel/Estrellas/Tiempo */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrados */
+  gap: 8px;                                              /* Espacio entre pastillas */
 }
 
-.stat-pill {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 5px 12px;
-  min-width: 72px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  line-height: 1.15;
+.stat-pill {                                             /* Cada pastilla contadora */
+  display: flex;                                         /* Organiza etiqueta arriba y valor abajo */
+  flex-direction: column;                                /* En columna */
+  align-items: center;                                   /* Centrado horizontal */
+  justify-content: center;                               /* Centrado vertical */
+  padding: 5px 12px;                                     /* Relleno interno */
+  min-width: 72px;                                       /* Ancho mínimo parejo */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  background: var(--bg-elevated);                        /* Fondo de cajita */
+  border: 1px solid var(--border);                       /* Borde suave */
+  line-height: 1.15;                                     /* Espaciado compacto */
 }
 
-.stat-pill-btn {
-  cursor: pointer;
-  color: inherit;
-  font-family: inherit;
-  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+.stat-pill-btn {                                         /* Pastilla clickeable de niveles */
+  cursor: pointer;                                       /* Muestra manito */
+  color: inherit;                                        /* Hereda color del tema */
+  font-family: inherit;                                  /* Hereda tipografía */
+  transition: transform var(--transition), border-color var(--transition), background var(--transition); /* Animación */
 }
 
-.stat-pill-btn:hover {
-  border-color: var(--accent);
-  background: var(--bg-hover);
-  transform: translateY(-1px);
+.stat-pill-btn:hover {                                   /* Al pasar mouse por "Nivel" */
+  border-color: var(--accent);                           /* Resalta borde */
+  background: var(--bg-hover);                           /* Aclara fondo */
+  transform: translateY(-1px);                           /* Se eleva 1px */
 }
 
-.stat-label {
-  font-size: 0.66rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
+.stat-label {                                            /* Etiqueta chiquita (NIVEL, TIEMPO) */
+  font-size: 0.66rem;                                    /* Texto chico */
+  text-transform: uppercase;                             /* En mayúsculas */
+  letter-spacing: 0.05em;                                /* Espacio entre letras */
+  color: var(--text-muted);                              /* Color tenue */
 }
 
-.stat-pill strong {
-  font-size: 0.92rem;
-  font-variant-numeric: tabular-nums;
+.stat-pill strong {                                      /* Número principal del contador */
+  font-size: 0.92rem;                                    /* Tamaño destacado */
+  font-variant-numeric: tabular-nums;                    /* Números de ancho fijo (no tiembla el reloj) */
 }
 
-/* Botones de barra superior */
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.topbar-actions {                                        /* Grupo de botones de ícono a la derecha */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrados */
+  gap: 6px;                                              /* Espacio entre botones */
 }
 
-.icon-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  color: var(--text-main);
-  display: inline-grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+.icon-btn {                                              /* Estilo base de cada botón de ícono */
+  width: 38px;                                           /* Ancho cómodo */
+  height: 38px;                                          /* Alto cómodo */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  border: 1px solid var(--border);                       /* Borde sutil */
+  background: var(--bg-elevated);                        /* Fondo base */
+  color: var(--text-main);                               /* Color del ícono SVG */
+  display: inline-grid;                                  /* Centra el SVG */
+  place-items: center;                                   /* Centrado exacto */
+  cursor: pointer;                                       /* Cursor de clic */
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition); /* Animaciones */
 }
 
-.icon-btn:hover {
-  background: var(--bg-hover);
-  border-color: var(--accent);
+.icon-btn:hover {                                        /* Al pasar el mouse */
+  background: var(--bg-hover);                           /* Cambia fondo */
+  border-color: var(--accent);                           /* Ilumina borde */
 }
 
-.icon-btn:active {
-  transform: scale(0.94);
+.icon-btn:active {                                       /* Al presionar */
+  transform: scale(0.94);                                /* Efecto hundido */
 }
 
-.icon-btn.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-glow);
+.icon-btn.active {                                       /* Estado ENCENDIDO (ej. inclinación activa) */
+  background: var(--accent);                             /* Fondo celeste sólido */
+  border-color: var(--accent);                           /* Borde celeste */
+  color: #ffffff;                                        /* Ícono blanco */
+  box-shadow: 0 0 0 3px var(--accent-glow);              /* Halo luminoso alrededor */
 }
 
-/* Contenido principal */
-.game-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
+/* === BLOQUE 4: BARRA DE ESTADO, BURBUJA Y TABLERO === */
+.game-main {                                             /* Contenedor principal debajo de la cabecera */
+  flex: 1;                                               /* Ocupa todo el alto restante */
+  display: flex;                                         /* Flexbox en columna */
+  flex-direction: column;                                /* Apila barra, tablero y controles */
+  gap: 8px;                                              /* Separación entre elementos */
+  min-height: 0;                                         /* Evita desbordes en flexbox */
 }
 
-.board-status-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  font-size: 0.82rem;
+.board-status-bar {                                      /* Franja de estado sobre el tablero */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrado vertical */
+  justify-content: space-between;                        /* Texto a la izq, burbuja a la der */
+  flex-wrap: wrap;                                       /* Se acomoda si falta ancho */
+  gap: 8px;                                              /* Espacio */
+  padding: 6px 12px;                                     /* Relleno interno */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  background: var(--bg-surface);                         /* Fondo translúcido */
+  border: 1px solid var(--border);                       /* Borde suave */
+  font-size: 0.82rem;                                    /* Tamaño de texto */
 }
 
-.status-chip {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-muted);
+.status-chip {                                           /* Texto del control activo */
+  display: flex;                                         /* Punto + texto en línea */
+  align-items: center;                                   /* Centrado vertical */
+  gap: 8px;                                              /* Espacio entre punto y texto */
+  color: var(--text-muted);                              /* Color secundario */
 }
 
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-  flex-shrink: 0;
+.dot {                                                   /* Punto luminoso de estado */
+  width: 9px;                                            /* Diámetro */
+  height: 9px;                                           /* Diámetro */
+  border-radius: 50%;                                    /* Redondo */
+  background: var(--accent);                             /* Celeste en modo joystick/teclado */
+  box-shadow: 0 0 8px var(--accent);                     /* Brillo */
+  flex-shrink: 0;                                        /* No se deforma */
 }
 
-.dot.sensor-on {
-  background: var(--success);
-  box-shadow: 0 0 8px var(--success);
+.dot.sensor-on {                                         /* Punto cuando la inclinación está activa */
+  background: var(--success);                            /* Verde encendido */
+  box-shadow: 0 0 8px var(--success);                    /* Brillo verde */
 }
 
-.status-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.status-right {                                          /* Bloque derecho: burbuja y "Guardado" */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrado */
+  gap: 10px;                                             /* Separación */
 }
 
-.tilt-meter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.tilt-meter {                                            /* Medidor de inclinación */
+  display: flex;                                         /* Aro + texto de grados */
+  align-items: center;                                   /* Centrado */
+  gap: 8px;                                              /* Separación */
 }
 
-.tilt-ring {
-  position: relative;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--bg-elevated);
-  border: 1.5px solid var(--border-strong);
-  overflow: hidden;
+.tilt-ring {                                             /* Aro circular del nivel de burbuja */
+  position: relative;                                    /* Referencia para la burbuja interna */
+  width: 28px;                                           /* Ancho */
+  height: 28px;                                          /* Alto */
+  border-radius: 50%;                                    /* Circular */
+  background: var(--bg-elevated);                        /* Fondo */
+  border: 1.5px solid var(--border-strong);              /* Borde celeste */
+  overflow: hidden;                                      /* Mantiene la burbuja adentro */
 }
 
-.tilt-crosshair {
-  position: absolute;
-  inset: 0;
-  background:
+.tilt-crosshair {                                        /* Cruz central de referencia */
+  position: absolute;                                    /* Cubre todo el círculo */
+  inset: 0;                                              /* Pegado a los 4 bordes */
+  background:                                            /* Dibuja línea vertical y horizontal */
     linear-gradient(to right, transparent 48%, var(--border) 48%, var(--border) 52%, transparent 52%),
     linear-gradient(to bottom, transparent 48%, var(--border) 48%, var(--border) 52%, transparent 52%);
 }
 
-.tilt-bubble {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 6px var(--accent);
-  transition: transform 0.05s linear;
+.tilt-bubble {                                           /* Punto móvil dentro del aro */
+  position: absolute;                                    /* Posición libre */
+  top: 50%;                                              /* Centro vertical */
+  left: 50%;                                             /* Centro horizontal */
+  width: 8px;                                            /* Ancho */
+  height: 8px;                                           /* Alto */
+  border-radius: 50%;                                    /* Redondo */
+  background: var(--accent);                             /* Color celeste */
+  transform: translate(-50%, -50%);                      /* Centrado exacto */
+  box-shadow: 0 0 6px var(--accent);                     /* Brillo */
+  transition: transform 0.05s linear;                    /* Movimiento suave */
 }
 
-.tilt-readout {
-  font-variant-numeric: tabular-nums;
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  min-width: 58px;
+.tilt-readout {                                          /* Texto de grados (ej. 15°, -5°) */
+  font-variant-numeric: tabular-nums;                    /* Ancho de dígitos fijo */
+  font-size: 0.76rem;                                    /* Tamaño compacto */
+  color: var(--text-muted);                              /* Color secundario */
+  min-width: 58px;                                       /* Evita que se mueva la barra */
 }
 
-.save-badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(74, 222, 128, 0.14);
-  color: var(--success);
-  border: 1px solid rgba(74, 222, 128, 0.3);
-  transition: opacity 0.25s ease;
+.save-badge {                                            /* Etiqueta verde "Guardado" */
+  font-size: 0.72rem;                                    /* Tamaño pequeño */
+  font-weight: 600;                                      /* Semi-negrita */
+  padding: 3px 8px;                                      /* Relleno */
+  border-radius: 999px;                                  /* Forma cápsula */
+  background: rgba(74, 222, 128, 0.14);                  /* Fondo verde translúcido */
+  color: var(--success);                                 /* Texto verde */
+  border: 1px solid rgba(74, 222, 128, 0.3);             /* Borde verde */
+  transition: opacity 0.25s ease;                        /* Transición suave */
 }
 
-/* Escenario del Canvas */
-.stage-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 240px;
+.stage-wrapper {                                         /* Zona que centra el tablero */
+  flex: 1;                                               /* Toma espacio disponible */
+  display: flex;                                         /* Centra contenido */
+  align-items: center;                                   /* Centrado vertical */
+  justify-content: center;                               /* Centrado horizontal */
+  min-height: 220px;                                     /* Alto mínimo seguro */
 }
 
-.canvas-frame {
-  position: relative;
-  width: 100%;
-  max-width: 920px;
-  aspect-ratio: 800 / 520;
-  max-height: min(65dvh, 620px);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 2px solid var(--border);
-  background: var(--canvas-bg);
-  box-shadow: var(--shadow-lg);
-  touch-action: none;
+.canvas-frame {                                          /* Marco del tablero del juego */
+  position: relative;                                    /* Referencia para overlays internos */
+  width: 100%;                                           /* Se adapta al ancho */
+  max-width: 860px;                                      /* Tope en pantallas grandes */
+  aspect-ratio: 800 / 520;                               /* Mantiene proporción exacta del mundo */
+  max-height: min(52dvh, 470px);                         /* Deja espacio para el joystick debajo */
+  border-radius: var(--radius-lg);                       /* Esquinas redondeadas */
+  overflow: hidden;                                      /* Recorta contenido al borde */
+  border: 2px solid var(--border);                       /* Marco exterior */
+  background: var(--canvas-bg);                          /* Color de fondo */
+  box-shadow: var(--shadow-lg);                          /* Sombra elegante */
+  touch-action: none;                                    /* Permite arrastrar sin mover la página */
+  transition: max-height var(--transition), max-width var(--transition); /* Crece suavemente */
 }
 
-#gameCanvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-  touch-action: none;
+body.tilt-mode-active .canvas-frame {                    /* Cuando el joystick se oculta con inclinación */
+  max-width: 960px;                                      /* Aprovecha más ancho */
+  max-height: min(68dvh, 620px);                         /* Aprovecha más altura */
 }
 
-#gameCanvas:active {
-  cursor: grabbing;
+#gameCanvas {                                            /* El lienzo HTML5 del juego */
+  display: block;                                        /* Quita espacio inferior fantasma */
+  width: 100%;                                           /* Ocupa todo el marco */
+  height: 100%;                                          /* Ocupa todo el marco */
+  cursor: grab;                                          /* Cursor de mano abierta en PC */
+  touch-action: none;                                    /* Bloquea gestos nativos */
 }
 
-/* Overlays dentro del tablero */
-.overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: var(--overlay-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 10;
-  animation: fadeIn 0.2s ease;
+#gameCanvas:active {                                     /* Al arrastrar sobre el tablero */
+  cursor: grabbing;                                      /* Cursor de mano cerrada */
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* === BLOQUE 5: PANTALLAS SUPERPUESTAS Y BOTONES === */
+.overlay {                                               /* Fondo difuminado de inicio/pausa/victoria */
+  position: absolute;                                    /* Cubre el marco del tablero */
+  inset: 0;                                              /* Pegado a los 4 lados */
+  display: flex;                                         /* Centra la tarjeta */
+  align-items: center;                                   /* Centrado vertical */
+  justify-content: center;                               /* Centrado horizontal */
+  padding: 16px;                                         /* Margen interno */
+  background: var(--overlay-bg);                         /* Fondo semitransparente */
+  backdrop-filter: blur(8px);                            /* Desenfoque de fondo */
+  -webkit-backdrop-filter: blur(8px);                    /* Desenfoque en Safari */
+  z-index: 10;                                           /* Encima del canvas */
+  animation: fadeIn 0.2s ease;                           /* Aparece suavemente */
 }
 
-.overlay-card {
-  width: 100%;
-  max-width: 440px;
-  padding: 22px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface-solid);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  text-align: center;
+@keyframes fadeIn {                                      /* Animación de entrada */
+  from { opacity: 0; }                                   /* Empieza invisible */
+  to { opacity: 1; }                                     /* Termina visible */
 }
 
-.overlay-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  background: var(--accent-glow);
-  color: var(--accent);
-  margin-bottom: 10px;
+.overlay-card {                                          /* Tarjeta centrada de inicio/pausa/victoria */
+  width: 100%;                                           /* Ancho adaptable */
+  max-width: 440px;                                      /* Ancho máximo */
+  padding: 20px;                                         /* Relleno interno */
+  border-radius: var(--radius-lg);                       /* Esquinas redondeadas */
+  background: var(--bg-surface-solid);                   /* Fondo sólido legible */
+  border: 1px solid var(--border);                       /* Borde suave */
+  box-shadow: var(--shadow-lg);                          /* Sombra profunda */
+  text-align: center;                                    /* Texto centrado */
 }
 
-.overlay-badge.success {
-  background: rgba(74, 222, 128, 0.16);
-  color: var(--success);
+.overlay-badge {                                         /* Etiqueta superior de la tarjeta */
+  display: inline-block;                                 /* Tamaño según texto */
+  padding: 4px 12px;                                     /* Relleno */
+  border-radius: 999px;                                  /* Forma cápsula */
+  font-size: 0.74rem;                                    /* Texto chico */
+  font-weight: 700;                                      /* Negrita */
+  letter-spacing: 0.03em;                                /* Espaciado */
+  background: var(--accent-glow);                        /* Fondo celeste suave */
+  color: var(--accent);                                  /* Texto celeste */
+  margin-bottom: 10px;                                   /* Espacio inferior */
 }
 
-.overlay-card h2 {
-  margin: 0 0 8px;
-  font-size: 1.38rem;
-  letter-spacing: -0.02em;
+.overlay-badge.success {                                 /* Etiqueta verde de victoria */
+  background: rgba(74, 222, 128, 0.16);                  /* Fondo verde suave */
+  color: var(--success);                                 /* Texto verde */
 }
 
-.overlay-card p {
-  margin: 0 0 14px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.45;
+.overlay-card h2 {                                       /* Título de la tarjeta */
+  margin: 0 0 8px;                                       /* Margen inferior */
+  font-size: 1.32rem;                                    /* Tamaño grande */
+  letter-spacing: -0.02em;                               /* Compacto */
 }
 
-.quick-tips {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 6px;
-  margin-bottom: 16px;
-  text-align: left;
+.overlay-card p {                                        /* Descripción de la tarjeta */
+  margin: 0 0 12px;                                      /* Margen inferior */
+  color: var(--text-muted);                              /* Color secundario */
+  font-size: 0.88rem;                                    /* Tamaño legible */
+  line-height: 1.45;                                     /* Interlineado cómodo */
 }
 
-.tip-item {
-  font-size: 0.8rem;
-  padding: 7px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+.quick-tips {                                            /* Lista de consejos rápidos */
+  display: grid;                                         /* En columna */
+  grid-template-columns: 1fr;                            /* Una columna */
+  gap: 6px;                                              /* Espacio entre renglones */
+  margin-bottom: 14px;                                   /* Espacio antes de botones */
+  text-align: left;                                      /* Alineado a la izquierda */
 }
 
-.tip-item strong {
-  color: var(--text-main);
+.tip-item {                                              /* Cada renglón de consejo */
+  font-size: 0.78rem;                                    /* Texto compacto */
+  padding: 6px 10px;                                     /* Relleno */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  background: var(--bg-elevated);                        /* Fondo sutil */
+  border: 1px solid var(--border);                       /* Borde */
+  color: var(--text-muted);                              /* Color texto */
 }
 
-.overlay-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+.tip-item strong {                                       /* Palabra destacada en consejo */
+  color: var(--text-main);                               /* Color principal */
 }
 
-/* Victoria */
-.win-stars {
-  font-size: 2.1rem;
-  letter-spacing: 6px;
-  color: var(--warning);
-  margin: 4px 0 14px;
-  text-shadow: 0 0 14px rgba(251, 191, 36, 0.4);
+.overlay-actions {                                       /* Fila de botones en la tarjeta */
+  display: flex;                                         /* En fila */
+  flex-wrap: wrap;                                       /* Baja si falta espacio */
+  justify-content: center;                               /* Centrados */
+  gap: 8px;                                              /* Separación */
 }
 
-.win-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 18px;
+.win-stars {                                             /* Estrellas grandes al ganar */
+  font-size: 2rem;                                       /* Muy visibles */
+  letter-spacing: 6px;                                   /* Separadas */
+  color: var(--warning);                                 /* Doradas */
+  margin: 4px 0 12px;                                    /* Márgenes */
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.4);         /* Resplandor dorado */
 }
 
-.metric-box {
-  padding: 10px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+.win-metrics {                                           /* 3 cajas de resultados al ganar */
+  display: grid;                                         /* Grilla de 3 columnas iguales */
+  grid-template-columns: repeat(3, 1fr);                 /* 3 partes iguales */
+  gap: 8px;                                              /* Espacio entre cajas */
+  margin-bottom: 16px;                                   /* Separación inferior */
 }
 
-.metric-box span {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  margin-bottom: 3px;
+.metric-box {                                            /* Cada caja de estadística de victoria */
+  padding: 10px 6px;                                     /* Relleno */
+  border-radius: var(--radius-sm);                       /* Bordes redondos */
+  background: var(--bg-elevated);                        /* Fondo */
+  border: 1px solid var(--border);                       /* Borde */
 }
 
-.metric-box strong {
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
+.metric-box span {                                       /* Etiqueta de estadística */
+  display: block;                                        /* En su línea */
+  font-size: 0.7rem;                                     /* Chica */
+  color: var(--text-muted);                              /* Color tenue */
+  margin-bottom: 3px;                                    /* Espacio con el número */
 }
 
-/* Botones */
-.btn {
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: 10px 16px;
-  font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
+.metric-box strong {                                     /* Valor numérico de estadística */
+  font-size: 0.95rem;                                    /* Destacado */
+  font-variant-numeric: tabular-nums;                    /* Dígitos alineados */
+}
+
+.btn {                                                   /* Estilo base de todos los botones */
+  border: none;                                          /* Sin borde nativo */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  padding: 10px 16px;                                    /* Tamaño cómodo para dedo */
+  font-family: inherit;                                  /* Misma fuente */
+  font-size: 0.88rem;                                    /* Texto claro */
+  font-weight: 700;                                      /* Negrita */
+  cursor: pointer;                                       /* Manito */
   transition: transform var(--transition), background var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
-.btn:active {
-  transform: scale(0.96);
+.btn:active {                                            /* Al hacer clic o tocar */
+  transform: scale(0.96);                                /* Se achica un poco */
 }
 
-.btn-sm {
-  padding: 7px 12px;
-  font-size: 0.8rem;
+.btn-sm {                                                /* Variante de botón más chico */
+  padding: 7px 12px;                                     /* Menos relleno */
+  font-size: 0.8rem;                                     /* Texto chico */
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-  color: #ffffff;
-  box-shadow: 0 6px 18px var(--accent-glow);
+.btn-primary {                                           /* Botón principal celeste */
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong)); /* Degradado */
+  color: #ffffff;                                        /* Texto blanco */
+  box-shadow: 0 6px 18px var(--accent-glow);             /* Sombra celeste */
 }
 
-.btn-primary:hover {
-  filter: brightness(1.08);
+.btn-primary:hover {                                     /* Al pasar mouse por primario */
+  filter: brightness(1.08);                              /* Un poco más brillante */
 }
 
-.btn-secondary {
-  background: var(--bg-elevated);
-  color: var(--text-main);
-  border: 1px solid var(--border);
+.btn-secondary {                                         /* Botón secundario gris/elevado */
+  background: var(--bg-elevated);                        /* Fondo suave */
+  color: var(--text-main);                               /* Texto del tema */
+  border: 1px solid var(--border);                       /* Borde visible */
 }
 
-.btn-secondary:hover {
-  background: var(--bg-hover);
-  border-color: var(--accent);
+.btn-secondary:hover {                                   /* Hover secundario */
+  background: var(--bg-hover);                           /* Fondo hover */
+  border-color: var(--accent);                           /* Borde celeste */
 }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid transparent;
+.btn-ghost {                                             /* Botón discreto sin fondo */
+  background: transparent;                               /* Transparente */
+  color: var(--text-muted);                              /* Texto secundario */
+  border: 1px solid transparent;                         /* Sin borde visible */
 }
 
-.btn-ghost:hover {
-  color: var(--text-main);
-  background: var(--bg-elevated);
+.btn-ghost:hover {                                       /* Hover botón discreto */
+  color: var(--text-main);                               /* Texto principal */
+  background: var(--bg-elevated);                        /* Fondo suave */
 }
 
-.btn-danger {
-  background: rgba(239, 68, 68, 0.14);
-  color: var(--danger);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+.btn-danger {                                            /* Botón rojo para reiniciar progreso */
+  background: rgba(239, 68, 68, 0.14);                   /* Fondo rojo translúcido */
+  color: var(--danger);                                  /* Texto rojo */
+  border: 1px solid rgba(239, 68, 68, 0.35);             /* Borde rojo */
 }
 
-.btn-danger:hover {
-  background: rgba(239, 68, 68, 0.24);
+.btn-danger:hover {                                      /* Hover botón rojo */
+  background: rgba(239, 68, 68, 0.24);                   /* Fondo rojo más fuerte */
 }
 
-/* Dock inferior de controles */
-.controls-dock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
+/* === BLOQUE 6: JOYSTICK, CRUCETA Y BARRA INFERIOR === */
+.controls-dock {                                         /* Zona debajo del tablero */
+  display: flex;                                         /* En columna */
+  flex-direction: column;                                /* Joystick arriba, barra rápida abajo */
+  align-items: center;                                   /* Centrado */
+  gap: 8px;                                              /* Separación */
 }
 
 .touch-pad-area,
-.touch-dpad-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+.touch-dpad-area {                                       /* Contenedores del joystick y cruceta */
+  display: flex;                                         /* En columna */
+  flex-direction: column;                                /* Control + leyenda debajo */
+  align-items: center;                                   /* Centrado */
+  gap: 4px;                                              /* Separación */
 }
 
-.joystick-base {
-  position: relative;
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: var(--bg-surface);
-  border: 2px solid var(--border-strong);
-  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.2), var(--shadow-sm);
-  touch-action: none;
-  display: grid;
-  place-items: center;
+.joystick-base {                                         /* Base circular del joystick */
+  position: relative;                                    /* Referencia para la bolita */
+  width: 104px;                                          /* Diámetro compacto en escritorio */
+  height: 104px;                                         /* Diámetro compacto */
+  border-radius: 50%;                                    /* Círculo perfecto */
+  background: var(--bg-surface);                         /* Fondo translúcido */
+  border: 2px solid var(--border-strong);                /* Aro celeste */
+  box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.2), var(--shadow-sm); /* Profundidad interna */
+  touch-action: none;                                    /* Evita scroll al arrastrar con dedo */
+  display: grid;                                         /* Centra el anillo guía */
+  place-items: center;                                   /* Centrado exacto */
 }
 
-.joystick-ring {
-  width: 66%;
-  height: 66%;
-  border-radius: 50%;
-  border: 1px dashed var(--border-strong);
-  pointer-events: none;
+.joystick-ring {                                         /* Anillo interior punteado */
+  width: 66%;                                            /* Dos tercios de la base */
+  height: 66%;                                           /* Dos tercios de la base */
+  border-radius: 50%;                                    /* Circular */
+  border: 1px dashed var(--border-strong);               /* Línea punteada */
+  pointer-events: none;                                  /* No intercepta el toque */
 }
 
-.joystick-knob {
-  position: absolute;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8 50%, #0284c7 100%);
-  box-shadow: 0 6px 16px var(--accent-glow);
-  pointer-events: none;
-  transform: translate(0, 0);
+.joystick-knob {                                         /* Bolita móvil del joystick */
+  position: absolute;                                    /* Se mueve con translate(x, y) */
+  width: 44px;                                           /* Tamaño de perilla */
+  height: 44px;                                          /* Tamaño de perilla */
+  border-radius: 50%;                                    /* Redonda */
+  background: radial-gradient(circle at 35% 30%, #e0f2fe, #38bdf8 50%, #0284c7 100%); /* Esfera 3D */
+  box-shadow: 0 6px 16px var(--accent-glow);             /* Brillo */
+  pointer-events: none;                                  /* Deja pasar eventos a la base */
+  transform: translate(0, 0);                            /* Posición inicial centrada */
 }
 
-.dpad-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 52px);
-  grid-template-rows: repeat(3, 46px);
-  gap: 6px;
-  touch-action: none;
+.dpad-grid {                                             /* Grilla 3x3 de la cruceta táctil */
+  display: grid;                                         /* Grilla CSS */
+  grid-template-columns: repeat(3, 48px);                /* 3 columnas */
+  grid-template-rows: repeat(3, 40px);                   /* 3 filas */
+  gap: 5px;                                              /* Espacio entre teclas */
+  touch-action: none;                                    /* Sin gestos del navegador */
 }
 
-.dpad-btn {
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--bg-surface);
-  color: var(--text-main);
-  font-size: 1.05rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  box-shadow: var(--shadow-sm);
-  touch-action: none;
+.dpad-btn {                                              /* Cada botón direccional de la cruceta */
+  border-radius: 10px;                                   /* Bordes redondos */
+  border: 1px solid var(--border);                       /* Borde */
+  background: var(--bg-surface);                         /* Fondo */
+  color: var(--text-main);                               /* Color flecha */
+  font-size: 1rem;                                       /* Tamaño flecha */
+  font-weight: 700;                                      /* Negrita */
+  cursor: pointer;                                       /* Manito */
+  display: grid;                                         /* Centra el símbolo */
+  place-items: center;                                   /* Centrado */
+  box-shadow: var(--shadow-sm);                          /* Sombra */
+  touch-action: none;                                    /* Sin scroll */
 }
 
 .dpad-btn.pressed,
-.dpad-btn:active {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-  transform: scale(0.95);
+.dpad-btn:active {                                       /* Botón de cruceta presionado */
+  background: var(--accent);                             /* Fondo celeste */
+  color: #ffffff;                                        /* Flecha blanca */
+  border-color: var(--accent);                           /* Borde celeste */
+  transform: scale(0.95);                                /* Efecto pulsado */
 }
 
-.dpad-up { grid-column: 2; grid-row: 1; }
-.dpad-left { grid-column: 1; grid-row: 2; }
-.dpad-center { grid-column: 2; grid-row: 2; font-size: 0.95rem; color: var(--accent); }
-.dpad-right { grid-column: 3; grid-row: 2; }
-.dpad-down { grid-column: 2; grid-row: 3; }
+.dpad-up { grid-column: 2; grid-row: 1; }                /* Posición arriba */
+.dpad-left { grid-column: 1; grid-row: 2; }              /* Posición izquierda */
+.dpad-center { grid-column: 2; grid-row: 2; font-size: 0.9rem; color: var(--accent); } /* Botón central */
+.dpad-right { grid-column: 3; grid-row: 2; }             /* Posición derecha */
+.dpad-down { grid-column: 2; grid-row: 3; }              /* Posición abajo */
 
-.control-caption {
-  font-size: 0.74rem;
-  color: var(--text-muted);
+.control-caption {                                       /* Texto debajo del joystick/cruceta */
+  font-size: 0.72rem;                                    /* Chiquito */
+  color: var(--text-muted);                              /* Color tenue */
 }
 
-.quick-bar {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  font-size: 0.78rem;
+.quick-bar {                                             /* Barra inferior con atajos y botones */
+  width: 100%;                                           /* Todo el ancho */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrado */
+  justify-content: space-between;                        /* Atajos a la izq, botones a la der */
+  flex-wrap: wrap;                                       /* Adapta en pantallas medianas */
+  gap: 8px;                                              /* Espacio */
+  padding: 7px 12px;                                     /* Relleno */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  background: var(--bg-surface);                         /* Fondo */
+  border: 1px solid var(--border);                       /* Borde */
+  font-size: 0.78rem;                                    /* Tamaño compacto */
 }
 
-.pc-hints {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px;
-  color: var(--text-muted);
+.pc-hints {                                              /* Ayuda de teclas para notebook */
+  display: flex;                                         /* En línea */
+  align-items: center;                                   /* Centrado */
+  flex-wrap: wrap;                                       /* Baja si hace falta */
+  gap: 4px;                                              /* Espacio entre teclas */
+  color: var(--text-muted);                              /* Color secundario */
 }
 
 .kbd,
-kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--text-main);
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-family: inherit;
+kbd {                                                    /* Etiqueta visual con forma de tecla */
+  display: inline-flex;                                  /* En línea */
+  align-items: center;                                   /* Centrado */
+  justify-content: center;                               /* Centrado */
+  min-width: 22px;                                       /* Ancho mínimo */
+  padding: 2px 6px;                                      /* Relleno */
+  border-radius: 6px;                                    /* Bordes de tecla */
+  background: var(--bg-elevated);                        /* Fondo */
+  border: 1px solid var(--border);                       /* Borde */
+  color: var(--text-main);                               /* Texto */
+  font-size: 0.72rem;                                    /* Tamaño */
+  font-weight: 700;                                      /* Negrita */
+  font-family: inherit;                                  /* Misma fuente */
 }
 
-.quick-toggles {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+.quick-toggles {                                         /* Grupo de botones rápidos inferiores */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrado */
+  gap: 6px;                                              /* Espacio */
+  flex-wrap: wrap;                                       /* Adaptable */
 }
 
-.chip-btn {
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--transition), border-color var(--transition);
+.chip-btn {                                              /* Botón cápsula compacto */
+  padding: 5px 10px;                                     /* Relleno */
+  border-radius: 999px;                                  /* Forma pastilla */
+  border: 1px solid var(--border);                       /* Borde */
+  background: var(--bg-elevated);                        /* Fondo */
+  color: var(--text-main);                               /* Texto */
+  font-family: inherit;                                  /* Fuente */
+  font-size: 0.75rem;                                    /* Tamaño chico */
+  font-weight: 600;                                      /* Semi-negrita */
+  cursor: pointer;                                       /* Manito */
+  transition: background var(--transition), border-color var(--transition); /* Animación */
 }
 
-.chip-btn:hover {
-  border-color: var(--accent);
-  background: var(--bg-hover);
+.chip-btn:hover {                                        /* Hover botón cápsula */
+  border-color: var(--accent);                           /* Resalta borde */
+  background: var(--bg-hover);                           /* Resalta fondo */
 }
 
-/* Modales */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: var(--overlay-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+/* === BLOQUE 7: MODALES (NIVELES Y AJUSTES) Y TOASTS === */
+.modal-backdrop {                                        /* Fondo fijo de ventanas modales */
+  position: fixed;                                       /* Cubre toda la pantalla */
+  inset: 0;                                              /* Pegado a los 4 bordes */
+  z-index: 40;                                           /* Por encima de todo el juego */
+  display: flex;                                         /* Centra el cuadro */
+  align-items: center;                                   /* Centrado vertical */
+  justify-content: center;                               /* Centrado horizontal */
+  padding: 16px;                                         /* Margen de seguridad */
+  background: var(--overlay-bg);                         /* Fondo oscurecido */
+  backdrop-filter: blur(8px);                            /* Desenfoque */
+  -webkit-backdrop-filter: blur(8px);                    /* Safari */
 }
 
-.modal-card {
-  width: 100%;
-  max-width: 500px;
-  max-height: min(88dvh, 720px);
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface-solid);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
+.modal-card {                                            /* Ventana modal base */
+  width: 100%;                                           /* Ancho adaptable */
+  max-width: 500px;                                      /* Tope para Ajustes */
+  max-height: min(88dvh, 720px);                         /* Permite scroll interno si es alto */
+  display: flex;                                         /* Cabecera fija + cuerpo desplazable */
+  flex-direction: column;                                /* En columna */
+  border-radius: var(--radius-lg);                       /* Esquinas redondeadas */
+  background: var(--bg-surface-solid);                   /* Fondo sólido */
+  border: 1px solid var(--border);                       /* Borde */
+  box-shadow: var(--shadow-lg);                          /* Sombra */
+  overflow: hidden;                                      /* Recorta esquinas */
 }
 
-.modal-wide {
-  max-width: 680px;
+.modal-wide {                                            /* Modal más ancho para los 6 niveles */
+  max-width: 680px;                                      /* Ancho ampliado */
 }
 
-.modal-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--border);
+.modal-header {                                          /* Cabecera del modal */
+  display: flex;                                         /* Título a la izq, cerrar a la der */
+  align-items: flex-start;                               /* Alineado arriba */
+  justify-content: space-between;                        /* Separado */
+  gap: 12px;                                             /* Espacio */
+  padding: 16px 18px;                                    /* Relleno */
+  border-bottom: 1px solid var(--border);                /* Línea divisoria */
 }
 
-.modal-header h2 {
-  margin: 0;
-  font-size: 1.15rem;
+.modal-header h2 {                                       /* Título del modal */
+  margin: 0;                                             /* Sin margen */
+  font-size: 1.15rem;                                    /* Tamaño destacado */
 }
 
-.modal-sub {
-  margin: 3px 0 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.modal-sub {                                             /* Subtítulo del modal */
+  margin: 3px 0 0;                                       /* Margen superior mínimo */
+  font-size: 0.8rem;                                     /* Chico */
+  color: var(--text-muted);                              /* Color secundario */
 }
 
-/* Grid de niveles */
-.levels-grid {
-  padding: 16px 18px;
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 12px;
+.levels-grid {                                           /* Grilla adaptable de tarjetas de nivel */
+  padding: 16px 18px;                                    /* Relleno */
+  overflow-y: auto;                                      /* Scroll vertical si hace falta */
+  display: grid;                                         /* Grilla automática */
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); /* Columnas responsivas */
+  gap: 12px;                                             /* Espacio entre tarjetas */
 }
 
-.level-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px;
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
-  border: 1.5px solid var(--border);
-  color: var(--text-main);
-  text-align: left;
-  font-family: inherit;
-  cursor: pointer;
+.level-card {                                            /* Tarjeta individual de cada nivel */
+  display: flex;                                         /* Organiza en columna */
+  flex-direction: column;                                /* Arriba número, medio título, abajo estrellas */
+  gap: 6px;                                              /* Espacio */
+  padding: 14px;                                         /* Relleno */
+  border-radius: var(--radius-md);                       /* Esquinas redondeadas */
+  background: var(--bg-elevated);                        /* Fondo */
+  border: 1.5px solid var(--border);                     /* Borde */
+  color: var(--text-main);                               /* Color texto */
+  text-align: left;                                      /* Alineado a izquierda */
+  font-family: inherit;                                  /* Fuente */
+  cursor: pointer;                                       /* Manito */
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
-.level-card:hover:not(:disabled) {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 8px 20px var(--accent-glow);
+.level-card:hover:not(:disabled) {                       /* Hover en niveles desbloqueados */
+  transform: translateY(-2px);                           /* Sube 2px */
+  border-color: var(--accent);                           /* Borde celeste */
+  box-shadow: 0 8px 20px var(--accent-glow);             /* Brillo */
 }
 
-.level-card.current {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-glow);
+.level-card.current {                                    /* Resalta el nivel en juego */
+  border-color: var(--accent);                           /* Borde celeste */
+  box-shadow: 0 0 0 2px var(--accent-glow);              /* Halo */
 }
 
-.level-card:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
+.level-card:disabled {                                   /* Niveles todavía bloqueados */
+  opacity: 0.52;                                         /* Apagados */
+  cursor: not-allowed;                                   /* Cursor prohibido */
 }
 
-.level-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  color: var(--text-muted);
+.level-card-top {                                        /* Fila superior de tarjeta de nivel */
+  display: flex;                                         /* Número + estado */
+  align-items: center;                                   /* Centrado */
+  justify-content: space-between;                        /* Extremos */
+  font-size: 0.78rem;                                    /* Chico */
+  color: var(--text-muted);                              /* Color tenue */
 }
 
-.level-card-num {
-  font-weight: 800;
-  color: var(--accent);
+.level-card-num {                                        /* Etiqueta "NIVEL X" */
+  font-weight: 800;                                      /* Negrita fuerte */
+  color: var(--accent);                                  /* Celeste */
 }
 
-.level-card-title {
-  font-size: 0.96rem;
-  font-weight: 700;
+.level-card-title {                                      /* Nombre del nivel */
+  font-size: 0.96rem;                                    /* Destacado */
+  font-weight: 700;                                      /* Negrita */
 }
 
-.level-card-desc {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-  line-height: 1.35;
+.level-card-desc {                                       /* Descripción del nivel */
+  font-size: 0.76rem;                                    /* Chica */
+  color: var(--text-muted);                              /* Secundario */
+  line-height: 1.35;                                     /* Interlineado */
 }
 
-.level-card-footer {
-  margin-top: auto;
-  padding-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8rem;
+.level-card-footer {                                     /* Pie de la tarjeta (estrellas y tiempo) */
+  margin-top: auto;                                      /* Empuja hacia el fondo */
+  padding-top: 6px;                                      /* Espacio */
+  display: flex;                                         /* En fila */
+  align-items: center;                                   /* Centrado */
+  justify-content: space-between;                        /* Extremos */
+  font-size: 0.8rem;                                     /* Tamaño */
 }
 
-.level-stars {
-  color: var(--warning);
-  letter-spacing: 2px;
+.level-stars {                                           /* Estrellas de la tarjeta */
+  color: var(--warning);                                 /* Doradas */
+  letter-spacing: 2px;                                   /* Espaciadas */
 }
 
-.level-best {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  font-size: 0.74rem;
+.level-best {                                            /* Mejor tiempo registrado */
+  font-variant-numeric: tabular-nums;                    /* Alineado */
+  color: var(--text-muted);                              /* Secundario */
+  font-size: 0.74rem;                                    /* Chico */
 }
 
-/* Ajustes */
-.settings-body {
-  padding: 16px 18px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.settings-body {                                         /* Cuerpo desplazable de Ajustes */
+  padding: 16px 18px;                                    /* Relleno */
+  overflow-y: auto;                                      /* Scroll interno */
+  display: flex;                                         /* En columna */
+  flex-direction: column;                                /* Bloques apilados */
+  gap: 16px;                                             /* Separación entre grupos */
 }
 
-.setting-group h3 {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+.setting-group h3 {                                      /* Subtítulo de cada sección de ajustes */
+  margin: 0 0 8px;                                       /* Margen inferior */
+  font-size: 0.85rem;                                    /* Tamaño */
+  text-transform: uppercase;                             /* Mayúsculas */
+  letter-spacing: 0.04em;                                /* Espaciado */
+  color: var(--text-muted);                              /* Tenue */
 }
 
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 4px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+.segmented {                                             /* Selector doble Claro / Oscuro */
+  display: grid;                                         /* Dos columnas iguales */
+  grid-template-columns: 1fr 1fr;                        /* 50% y 50% */
+  gap: 6px;                                              /* Espacio */
+  padding: 4px;                                          /* Marco interior */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  background: var(--bg-elevated);                        /* Fondo */
+  border: 1px solid var(--border);                       /* Borde */
 }
 
-.seg-btn {
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
-  cursor: pointer;
+.seg-btn {                                               /* Cada opción del selector doble */
+  padding: 9px 10px;                                     /* Relleno */
+  border-radius: 8px;                                    /* Redondeado */
+  border: none;                                          /* Sin borde */
+  background: transparent;                               /* Transparente si no está activo */
+  color: var(--text-muted);                              /* Color secundario */
+  font-family: inherit;                                  /* Fuente */
+  font-size: 0.86rem;                                    /* Tamaño */
+  font-weight: 700;                                      /* Negrita */
+  cursor: pointer;                                       /* Manito */
   transition: background var(--transition), color var(--transition);
 }
 
-.seg-btn.active {
-  background: var(--accent);
-  color: #ffffff;
+.seg-btn.active {                                        /* Opción elegida del selector doble */
+  background: var(--accent);                             /* Fondo celeste */
+  color: #ffffff;                                        /* Texto blanco */
 }
 
-.range-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.range-row {                                             /* Fila de la barra de sensibilidad */
+  display: flex;                                         /* Barra + valor numérico */
+  align-items: center;                                   /* Centrado */
+  gap: 12px;                                             /* Espacio */
 }
 
-.range-row input[type="range"] {
-  flex: 1;
-  accent-color: var(--accent);
+.range-row input[type="range"] {                         /* Barra deslizante */
+  flex: 1;                                               /* Ocupa todo el ancho libre */
+  accent-color: var(--accent);                           /* Color celeste de la barra */
 }
 
-.sensor-box {
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+.sensor-box {                                            /* Caja informativa del acelerómetro */
+  padding: 12px;                                         /* Relleno */
+  border-radius: var(--radius-sm);                       /* Esquinas redondeadas */
+  background: var(--bg-elevated);                        /* Fondo */
+  border: 1px solid var(--border);                       /* Borde */
 }
 
-.sensor-box p {
-  margin: 0 0 10px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+.sensor-box p {                                          /* Texto de estado del sensor */
+  margin: 0 0 10px;                                      /* Margen inferior */
+  font-size: 0.82rem;                                    /* Tamaño */
+  color: var(--text-muted);                              /* Secundario */
 }
 
-.sensor-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.sensor-actions {                                        /* Botones de activar y calibrar sensor */
+  display: flex;                                         /* En fila */
+  flex-wrap: wrap;                                       /* Baja si no entra */
+  gap: 8px;                                              /* Espacio */
 }
 
-.toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.86rem;
+.toggle-row {                                            /* Fila de opción (texto + selector/tilde) */
+  display: flex;                                         /* Extremos opuestos */
+  align-items: center;                                   /* Centrado */
+  justify-content: space-between;                        /* Texto izq, control der */
+  gap: 12px;                                             /* Espacio */
+  padding: 9px 0;                                        /* Relleno vertical */
+  border-bottom: 1px solid var(--border);                /* Separador */
+  font-size: 0.86rem;                                    /* Tamaño */
 }
 
-.toggle-row:last-child {
-  border-bottom: none;
+.toggle-row:last-child {                                 /* Última fila sin línea abajo */
+  border-bottom: none;                                   /* Quita borde inferior */
 }
 
-.select-input {
-  padding: 6px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  color: var(--text-main);
-  font-family: inherit;
-  font-size: 0.8rem;
+.select-input {                                          /* Menú desplegable de ajustes */
+  padding: 6px 10px;                                     /* Relleno */
+  border-radius: 8px;                                    /* Redondeado */
+  border: 1px solid var(--border);                       /* Borde */
+  background: var(--bg-elevated);                        /* Fondo */
+  color: var(--text-main);                               /* Texto */
+  font-family: inherit;                                  /* Fuente */
+  font-size: 0.8rem;                                     /* Tamaño */
 }
 
-.switch-input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-  cursor: pointer;
+.switch-input {                                          /* Casilla de verificación */
+  width: 20px;                                           /* Tamaño fácil de tocar */
+  height: 20px;                                          /* Tamaño fácil de tocar */
+  accent-color: var(--accent);                           /* Tilde celeste */
+  cursor: pointer;                                       /* Manito */
 }
 
-.ideas-list {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  line-height: 1.4;
+.ideas-list {                                            /* Lista de ideas de control en Ajustes */
+  margin: 0;                                             /* Sin margen */
+  padding-left: 18px;                                    /* Sangría de viñetas */
+  display: flex;                                         /* En columna */
+  flex-direction: column;                                /* Vertical */
+  gap: 6px;                                              /* Espacio entre ítems */
+  font-size: 0.8rem;                                     /* Tamaño */
+  color: var(--text-muted);                              /* Secundario */
+  line-height: 1.4;                                      /* Lectura cómoda */
 }
 
-.ideas-list strong {
-  color: var(--text-main);
+.ideas-list strong {                                     /* Palabra clave en cada idea */
+  color: var(--text-main);                               /* Texto principal */
 }
 
-.danger-zone {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+.danger-zone {                                           /* Separador del botón rojo de borrado */
+  padding-top: 8px;                                      /* Espacio superior */
+  border-top: 1px solid var(--border);                   /* Línea superior */
 }
 
-/* Toasts */
-.toast-container {
-  position: fixed;
-  top: max(14px, env(safe-area-inset-top));
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
+.toast-container {                                       /* Contenedor fijo para avisos flotantes */
+  position: fixed;                                       /* Siempre visible arriba */
+  top: max(14px, env(safe-area-inset-top));              /* Respeta zona superior del móvil */
+  left: 50%;                                             /* Centrado horizontal */
+  transform: translateX(-50%);                           /* Ajuste exacto al centro */
+  z-index: 60;                                           /* Por encima de todo */
+  display: flex;                                         /* Apila varios avisos si aparecen */
+  flex-direction: column;                                /* Vertical */
+  align-items: center;                                   /* Centrados */
+  gap: 8px;                                              /* Espacio entre toasts */
+  pointer-events: none;                                  /* No bloquea toques detrás */
 }
 
-.toast {
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: var(--bg-surface-solid);
-  color: var(--text-main);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg);
-  font-size: 0.82rem;
-  font-weight: 600;
-  animation: toastIn 0.22s ease;
+.toast {                                                 /* Burbuja individual de notificación */
+  padding: 10px 16px;                                    /* Relleno */
+  border-radius: 999px;                                  /* Forma cápsula */
+  background: var(--bg-surface-solid);                   /* Fondo sólido */
+  color: var(--text-main);                               /* Texto */
+  border: 1px solid var(--border-strong);                /* Borde celeste */
+  box-shadow: var(--shadow-lg);                          /* Sombra */
+  font-size: 0.82rem;                                    /* Tamaño */
+  font-weight: 600;                                      /* Semi-negrita */
+  animation: toastIn 0.22s ease;                         /* Animación de aparición */
 }
 
-@keyframes toastIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes toastIn {                                     /* Animación de bajada suave del toast */
+  from { opacity: 0; transform: translateY(-10px); }     /* Empieza 10px más arriba invisible */
+  to { opacity: 1; transform: translateY(0); }           /* Llega visible a su lugar */
 }
 
-/* Responsividad: Móviles */
-@media (max-width: 720px) {
-  .topbar {
-    padding: 8px 10px;
-    gap: 8px;
+/* === BLOQUE 8: ADAPTACIÓN RESPONSIVA (CELULARES) === */
+@media (max-width: 720px) {                              /* Reglas para celulares en vertical */
+  .topbar {                                              /* Cabecera más compacta */
+    padding: 8px 10px;                                   /* Menos relleno */
+    gap: 8px;                                            /* Menos espacio */
   }
 
-  .brand-text h1 {
+  .brand-text h1 {                                       /* Título un poco más chico */
     font-size: 0.96rem;
   }
 
-  .brand-sub {
+  .brand-sub {                                           /* Subtítulo más angosto */
     max-width: 145px;
     font-size: 0.72rem;
   }
 
-  .hud-stats {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
+  .hud-stats {                                           /* Mueve los 3 contadores a su propia fila */
+    order: 3;                                            /* Baja debajo de marca y botones */
+    width: 100%;                                         /* Ocupa todo el ancho */
+    justify-content: space-between;                      /* Reparte parejo */
   }
 
-  .stat-pill {
+  .stat-pill {                                           /* Cada contador ocupa un tercio */
     flex: 1;
     padding: 4px 8px;
   }
 
-  .pc-hints {
+  .pc-hints {                                            /* Oculta atajos de teclado de PC en móvil */
     display: none;
   }
 
-  .quick-bar {
+  .quick-bar {                                           /* Centra los botones inferiores */
     justify-content: center;
   }
 
-  .overlay {
+  .joystick-base {                                       /* Joystick más grande para pulgar */
+    width: 120px;
+    height: 120px;
+  }
+
+  .joystick-knob {                                       /* Perilla más grande */
+    width: 50px;
+    height: 50px;
+  }
+
+  .overlay {                                             /* Overlays a pantalla completa sin recortes */
     position: fixed;
     inset: 0;
     z-index: 35;
   }
 
-  .overlay-card {
+  .overlay-card {                                        /* Tarjeta cómoda con scroll si hiciera falta */
     padding: 18px;
     max-height: 86dvh;
     overflow-y: auto;
   }
 
-  .overlay-card h2 {
+  .overlay-card h2 {                                     /* Título adaptado a móvil */
     font-size: 1.15rem;
   }
 }
 
-/* Responsividad: Teléfono en horizontal (landscape) */
-@media (max-height: 520px) and (orientation: landscape) {
-  .app-shell {
+@media (max-height: 520px) and (orientation: landscape) { /* Celular girado en horizontal */
+  .app-shell {                                           /* Márgenes reducidos */
     gap: 6px;
     padding: 6px 10px;
   }
 
-  .topbar {
+  .topbar {                                              /* Cabecera angosta */
     padding: 6px 10px;
   }
 
-  .board-status-bar {
+  .board-status-bar {                                    /* Barra de estado compacta */
     padding: 4px 10px;
   }
 
-  .game-main {
+  .game-main {                                           /* Tablero a la izquierda, joystick a la derecha */
     display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr auto;                     /* Columna tablero + columna joystick */
+    grid-template-rows: auto 1fr;                        /* Fila estado + fila juego */
     align-items: center;
   }
 
-  .board-status-bar {
+  .board-status-bar {                                    /* Barra de estado abarca ambas columnas */
     grid-column: 1 / -1;
   }
 
-  .stage-wrapper {
+  .stage-wrapper {                                       /* Tablero en columna izquierda */
     grid-column: 1;
     grid-row: 2;
   }
 
-  .canvas-frame {
+  .canvas-frame {                                        /* Aprovecha toda la altura libre */
     max-height: calc(100dvh - 115px);
   }
 
-  .controls-dock {
+  .controls-dock {                                       /* Joystick en columna derecha */
     grid-column: 2;
     grid-row: 2;
   }
 
-  .quick-bar {
+  .quick-bar {                                           /* Oculta barra de PC para ganar espacio */
     display: none;
   }
 
-  .joystick-base {
-    width: 106px;
-    height: 106px;
+  .joystick-base {                                       /* Joystick adaptado al costado */
+    width: 100px;
+    height: 100px;
   }
 }
